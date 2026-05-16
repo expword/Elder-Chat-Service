@@ -1,0 +1,78 @@
+syntax = "proto3";
+
+package consult;
+
+// Food Safety Consult Service
+service FoodSafetyConsultService {
+  // Consult interface
+  rpc Consult (ConsultRequest) returns (ConsultResponse);
+}
+
+message History_Item {
+  string role = 1;
+  string content = 2;
+}
+
+// 咨询请求
+message ConsultRequest {
+  string user_id = 1;        // User ID
+  repeated History_Item history = 2;        // Content list
+  string session_id = 3;     // Session ID (optional)
+  string voice_id = 4;       // Voice ID
+}
+
+// 咨询响应
+message ConsultResponse {
+  bool success = 1;                    // Success flag
+  string message = 2;                  // Response message
+  ConsultData data = 3;                // Consult data
+  string user_id = 4;                  // User ID
+  string voice_id = 5;                 // Voice ID
+  bool consultation_ended = 6;         // Consultation ended flag
+}
+
+// Consult data
+message ConsultData {
+  string answer = 1;                   // AI reply content
+}
+
+// User style
+message UserStyle {
+  string formality = 1;      // Formality level
+  string age_group = 2;      // Age group
+  bool urgency = 3;          // Urgency level
+  bool uses_emoji = 4;       // Uses emoji
+  bool uses_oral = 5;        // Uses oral language
+}
+
+// User profile
+message UserProfile {
+  repeated string identity = 1;        // Identity/role
+  repeated string age_group = 2;       // Age stage
+  repeated string diet_scene = 3;      // Diet scene
+  repeated string health_traits = 4;   // Health traits
+  repeated string behavior = 5;        // Behavior habits
+  repeated string knowledge_level = 6; // Knowledge level
+  repeated string core_concerns = 7;   // Core concerns
+  repeated string environment = 8;     // Environment resources
+  repeated InteractionHistory interaction_history = 9;  // Interaction history
+}
+
+// Interaction history
+message InteractionHistory {
+  string timestamp = 1;      // Timestamp
+  string query = 2;          // Query content
+  UserAttributes new_attributes = 3;  // New attributes
+}
+
+// User attributes
+message UserAttributes {
+  repeated string identity = 1;        // Identity/role
+  repeated string age_group = 2;       // Age stage
+  repeated string diet_scene = 3;      // Diet scene
+  repeated string health_traits = 4;   // Health traits
+  repeated string behavior = 5;        // Behavior habits
+  repeated string knowledge_level = 6; // Knowledge level
+  repeated string core_concerns = 7;   // Core concerns
+  repeated string environment = 8;     // Environment resources
+} 

@@ -1,0 +1,77 @@
+syntax = "proto3";
+
+package tool_function_plus;
+
+// 定义一个名为ToolServicePlus的服务，提供以下rpc方法
+service ToolServicePlus {
+    // 音频整合接口
+    rpc AudioFunc (BaseRequest) returns (AudioResponse);
+
+    // 搜索函数整合接口
+    rpc SearchFunc (BaseRequest) returns (SearchResponse);
+
+    // 医疗函数调用接口(业务)
+    rpc MedicalFunc (BaseRequest) returns (SearchResponse);
+
+    // 布局改造函数调用接口(业务)
+    rpc LayoutFunc (BaseRequest) returns (SearchResponse);
+
+    // 取消标志
+    rpc Cancel (CancelRequest) returns (CancelResponse);
+
+    // 医疗分析聊天场景
+    rpc MedicalChat (BaseRequest) returns (ChatResponse);
+
+    // 法律咨询聊天场景
+    rpc LawChat (BaseRequest) returns (ChatResponse);
+}
+
+message History_Item {
+    string role = 1;
+    string content = 2;
+}
+
+message BaseRequest {
+    string query = 1;        // 查询文本
+    string user_id = 2; //用户ID
+    string language_id = 3;
+    optional bool play_control = 4; //是否将搜索内容通过TTS播放
+    optional string voice_id = 5; // Voice ID
+    repeated History_Item history = 6; //对话历史
+    optional string play_command = 7; //音乐播放命令
+}
+
+// 函数调用结果
+message AudioResult {
+    string audio_url = 1;    // 音频URL
+}
+
+message AudioResponse {
+    string  user_id = 1; //用户ID
+    string response_content = 2;  //回复内容
+    repeated AudioResult results = 3; //音频url
+}
+
+message SearchResult {
+    string content = 1;        // 输出内容
+}
+
+message SearchResponse {
+    string user_id = 1;
+    string response_content = 2;  //回复内容
+    repeated SearchResult results = 3;
+}
+
+message CancelRequest {
+    string user_id = 1;
+}
+
+message CancelResponse {
+    bool is_cancel = 1;
+    string response_content = 2;
+}
+
+message ChatResponse {
+    string user_id = 1;
+    string response_content = 2;
+}

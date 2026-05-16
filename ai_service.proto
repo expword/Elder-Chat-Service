@@ -1,0 +1,71 @@
+syntax = "proto3";
+
+package ai_service;
+
+// AI服务接口定义
+service AIService {
+  // 健康检查接口
+  rpc HealthCheck (HealthCheckRequest) returns (HealthCheckResponse);
+  
+  // 处理用户消息接口，返回简单响应
+  rpc ProcessUserMessage (UserMessageRequest) returns (UserMessageResponse);
+  
+  // 取消请求接口
+  rpc CancelRequest (CancelRequestRequest) returns (CancelRequestResponse);
+}
+
+// 健康检查请求
+message HealthCheckRequest {
+  string service = 1;  // 服务名称
+}
+
+// 健康检查响应
+message HealthCheckResponse {
+  enum ServingStatus {
+    UNKNOWN = 0;
+    SERVING = 1;
+    NOT_SERVING = 2;
+  }
+  ServingStatus status = 1;  // 服务状态
+}
+
+// 用户消息请求
+message UserMessageRequest {
+  string user_input = 1;        // 用户输入内容
+  string user_id = 2;           // 用户ID
+  string user_language = 3;     // 用户语言
+  string user_type = 4;         // 用户类型
+  string user_country = 5;      // 用户国家
+  string box_imu_value = 6;     // 盒子IMU值
+  string box_touch_value = 7;   // 盒子触摸值
+  string box_battery_value = 8; // 盒子电池值
+  bool box_cancel = 9;          // 盒子取消标志
+  string reserved_param_1 = 10; // 预留参数1
+  string reserved_param_2 = 11; // 预留参数2
+  string reserved_param_3 = 12; // 预留参数3
+  string request_id = 13;       // 请求ID（用于追踪）
+  int64 timestamp = 14;         // 请求时间戳
+}
+
+// 用户消息响应
+message UserMessageResponse {
+  int32 result = 1;             // 处理结果：0-失败，1-成功
+  string message = 2;           // 响应消息（可选）
+  string request_id = 3;        // 对应的请求ID
+  bool is_tool_call = 4;        // 是否为工具调用
+  string tool_name = 5;         // 工具名称
+  string tool_params = 6;       // 工具参数（JSON格式）
+}
+
+// 取消请求
+message CancelRequestRequest {
+  string request_id = 1;        // 要取消的请求ID
+  string user_id = 2;           // 用户ID
+}
+
+// 取消请求响应
+message CancelRequestResponse {
+  int32 result = 1;             // 取消结果：0-失败，1-成功
+  string message = 2;           // 响应消息
+  string request_id = 3;        // 对应的请求ID
+}

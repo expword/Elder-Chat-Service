@@ -1,0 +1,22 @@
+# 忽略所有的 __pycache__ 文件夹及其内容
+__pycache__/
+
+# 忽略所有的 .pyc 文件
+*.pyc
+
+# 忽略数据库文件
+*.sqlite3
+
+# 忽略特定目录
+data/
+logs/
+refence/
+文本/
+bert/
+附属工具/
+# 忽略环境配置文件
+
+
+# 忽略 TensorFlow/其他程序生成的事件日志
+*.tfevents.*
+*.log

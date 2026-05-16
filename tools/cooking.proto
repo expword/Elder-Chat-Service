@@ -1,0 +1,37 @@
+syntax = "proto3";
+
+package cooking;
+
+// 做菜咨询服务
+service CookingAdvisor {
+  // 获取做菜建议
+  rpc GetCookingAdvice (CookingRequest) returns (CookingResponse) {}
+  
+  // 流式获取做菜建议
+  rpc GetCookingAdviceStream (CookingRequest) returns (stream CookingResponse) {}
+}
+
+// 请求消息
+message CookingRequest {
+  string user_id = 1;                  // 用户ID
+  string voice_id = 2;                 // 语音ID（用于TTS播报）
+  string query = 3;                    // 用户查询
+  int32 start = 4;                     // 开始标志 (1表示第一轮，0表示后续轮次)
+  repeated ConversationItem conversation_history = 5;  // 对话历史
+  map<string, string> extracted_data = 6;  // 已提取的信息（可选）
+}
+
+// 对话项
+message ConversationItem {
+  string role = 1;      // "user" 或 "assistant"
+  string content = 2;   // 对话内容
+}
+
+// 响应消息
+message CookingResponse {
+  string phase_response = 1;           // 阶段性回复
+  string msg = 2;                      // 响应内容
+  string status = 3;                   // 状态信息
+  bool conversation_finished = 4;       // 对话是否结束的标志
+  string finish_reason = 5;            // 结束原因（如"用户满意"、"信息完整"、"用户取消"等）
+} 

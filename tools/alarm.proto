@@ -1,0 +1,97 @@
+syntax = "proto3";
+
+package alarm;
+
+// 闹钟服务定义
+service AlarmService {
+  // 设置闹钟
+  rpc SetAlarm(SetAlarmRequest) returns (SetAlarmResponse);
+  
+  // 取消闹钟
+  rpc CancelAlarm(CancelAlarmRequest) returns (CancelAlarmResponse);
+  
+  // 查询闹钟
+  rpc QueryAlarm(QueryAlarmRequest) returns (QueryAlarmResponse);
+  
+  // 信息处理（意图识别和分发）
+  rpc InfoProcess(InfoProcessRequest) returns (InfoProcessResponse);
+}
+
+// 设置闹钟请求
+message SetAlarmRequest {
+  string user_id = 1;        // 用户ID
+  string text = 2;           // 用户输入的文本
+  string language_id = 3;    // 语言ID (zh, en, de, es, fr, ja, ko, pt, it, th)
+}
+
+// 设置闹钟响应
+message SetAlarmResponse {
+  string status = 1;         // 状态 (ok, error)
+  string event = 2;          // 事件类型 (set_alarm)
+  string alarm_time = 3;     // 闹钟时间 (YYYY-MM-DD HH:MM:SS)
+  repeated string alarm_content = 4;  // 闹钟内容列表
+  string language_id = 5;    // 语言ID
+  string msg = 6;            // 响应消息
+}
+
+// 取消闹钟请求
+message CancelAlarmRequest {
+  string user_id = 1;        // 用户ID
+  string text = 2;           // 用户输入的文本
+  string language_id = 3;    // 语言ID
+  string target_alarm = 4;   // 目标闹钟内容
+}
+
+// 取消闹钟响应
+message CancelAlarmResponse {
+  string status = 1;         // 状态 (ok, not_found, error)
+  string event = 2;          // 事件类型 (cancel_alarm)
+  string alarm_time = 3;     // 闹钟时间
+  repeated string alarm_content = 4;  // 被取消的闹钟内容列表
+  string language_id = 5;    // 语言ID
+  string msg = 6;            // 响应消息
+}
+
+// 查询闹钟请求
+message QueryAlarmRequest {
+  string user_id = 1;        // 用户ID
+  string language_id = 2;    // 语言ID
+  string text = 3;           // 用户输入的文本
+}
+
+// 闹钟信息
+message AlarmInfo {
+  string alarm_time = 1;     // 闹钟时间 (YYYY-MM-DD HH:MM:SS)
+  repeated string alarm_content = 2;  // 闹钟内容列表
+}
+
+// 查询闹钟响应
+message QueryAlarmResponse {
+  string status = 1;         // 状态 (ok, error)
+  string event = 2;          // 事件类型 (query_alarm)
+  repeated AlarmInfo alarms = 3;  // 闹钟信息列表
+  string language_id = 4;    // 语言ID
+  string msg = 5;            // 响应消息
+}
+
+// 信息处理请求
+message InfoProcessRequest {
+  string user_id = 1;        // 用户ID
+  string user_input = 2;     // 用户输入
+  string language_id = 3;    // 语言ID
+  int32 voice_id = 4;        // 语音ID
+  string user_type = 5;      // 用户类型
+}
+
+// 信息处理响应
+message InfoProcessResponse {
+  string status = 1;         // 状态 (ok, error)
+  string intent = 2;         // 识别出的意图 (set_alarm, cancel_alarm, query_alarm, unknown)
+  string event = 3;          // 实际执行的事件类型
+  string alarm_time = 4;     // 闹钟时间 (如果设置了闹钟)
+  repeated string alarm_content = 5;  // 闹钟内容列表
+  repeated AlarmInfo alarms = 6;      // 查询到的闹钟信息列表
+  string language_id = 7;    // 语言ID
+  string msg = 8;            // 响应消息
+  string target_alarm = 9;   // 目标闹钟内容 (取消闹钟时)
+} 
